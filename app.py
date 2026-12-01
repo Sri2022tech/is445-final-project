@@ -14,3 +14,10 @@ df["report_month"] = pd.to_datetime(df["report_month"])
 df["year"] = df["report_month"].dt.year
 df["month"] = df["report_month"].dt.month
 data = df[df["is_seasonally_adjusted"] == False].copy()
+
+st.header("Iowa Unemployment Over Time")
+
+st.write("Explore how unemployment rates have changed across different areas of Iowa.")
+
+area = st.selectbox("Select an Area Type", data["area_type"].unique())
+
