@@ -8,3 +8,9 @@ st.title("How Has Unemployment Changed in Iowa?")
 st.write("By Sri Chirumanilla")
 
 st.write("Exploring unemployment trends across Iowa from 2000 to 2026.")
+
+df = pd.read_csv("iowa_local_area_unemployment_statistics_969_rows.csv")
+df["report_month"] = pd.to_datetime(df["report_month"])
+df["year"] = df["report_month"].dt.year
+df["month"] = df["report_month"].dt.month
+data = df[df["is_seasonally_adjusted"] == False].copy()
