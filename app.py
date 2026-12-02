@@ -89,12 +89,12 @@ st.write(
    "In April, the unemployment rate rose to almost 11%. "
    "The rate slowly dropped after April as businesses reopened and more people went back to work. "
    "Compared to the 2008 recession, the increase in unemployment during COVID-19 was way quicker, but the recovery also happened way faster. "
-   "These two events show how different economic challenges can impact Iowa's workers in differently."
+   "These two events show how different economic challenges can impact Iowa's workers differently."
 )
 
 st.header("Data Sources")
 
-st.write("I created all 3 visualization using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
+st.write("I created all three visualization using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
 
 st.write("Dataset link: https://catalog.data.gov/dataset/iowa-local-area-unemployment-statistics")
 
