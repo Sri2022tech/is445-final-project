@@ -21,3 +21,15 @@ st.write("Explore how unemployment rates have changed across different areas of 
 
 area = st.selectbox("Select an Area Type", data["area_type"].unique())
 
+chart_data = data[data["area_type"] == area].groupby("year", as_index = False)["unemployment_rate"].mean()
+
+chart = alt.Chart(chart_data).mark_line(point = True).encode(
+   x = alt.X("year:O", title = "Year"),
+   y = alt.Y("unemployment_rate:Q", title = "Average Unemployment Rate (%)"),
+   tooltip = ["year", "unemployment_rate"]
+).properties(
+  height = 400,
+  title = "Average Unemployment Rate Over Time"
+)
+
+st.altair_chart(chart, use_container_width = True)
