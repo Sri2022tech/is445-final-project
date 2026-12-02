@@ -36,8 +36,8 @@ st.altair_chart(chart, use_container_width = True)
 
 st.header("The Impact of the 2008 Recession")
 
-st.write("Iowa's unemployment rate increased during the 2008 recession.")
-st.write("The graph below shows how unemployment changed between 2007 and 2012.")
+st.write("Iowa's unemployment rate increased during the 2008 recession."
+        "The graph below shows how unemployment changed between 2007 and 2012.")
 
 recession_data = data[(data["area_type"] == "State") & (data["year"].between(2007,2012))].groupby("year", as_index = False)["unemployment_rate"].mean()
 
@@ -52,4 +52,20 @@ recession_chart = alt.Chart(recession_data).mark_bar().encode(
 
 st.altair_chart(recession_chart, use_container_width = True)
 
+st.header("The Impact of COVID-19 in 2020")
 
+st.write("Unemployment increased a lot in Iowa during the COVID-19 pandemic."
+        "The graph below shows how the unemployment rate changed each month in 2020.")
+
+covid_data = data[(data["area_type"] == "State") & (data["year"] == 2020)].sort_values("month")
+
+covid_chart = alt.Chart(covid_data).mark_line(point = True).encode(
+   x = alt.X("month:O", title = "Month"),
+   y = alt.Y("unemployment_rate:Q", title = "Average Unemployment Rate (%)"),
+   tooltip = ["month", "unemployment_rate"]
+).properties(
+  height = 300,
+  title = "Iowa Monthly Unemployment Rate in 2020"
+)
+
+st.altair_chart(covid_chart, use_container_width = True)
