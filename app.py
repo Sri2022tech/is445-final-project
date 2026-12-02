@@ -83,3 +83,12 @@ covid_chart = alt.Chart(covid_data).mark_line(point = True).encode(
 )
 
 st.altair_chart(covid_chart, use_container_width = True)
+
+st.write(
+   "The COVID-19 pandemic caused another major change in Iowa's unemployment rate in 2020. "
+   "The unemployment rate increased a lot in April, reaching almost 11%. "
+   "After April, the rate slowly decreased as businesses reopened and more people returned to work. "
+   "Compared to the 2008 recession, the increase in umemployment during COVID-19 was way quicker, but the recovery also happened way faster. "
+   "These two events show how different economic challenges can affect Iowa's workers in different ways."
+)
+
