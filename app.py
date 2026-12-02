@@ -16,9 +16,9 @@ df["month"] = df["report_month"].dt.month
 data = df[df["is_seasonally_adjusted"] == False].copy()
 
 st.write(
-   "Unemployment is a good way to know how the economy is doing. "
-   "It measures the percentage of people in the labor force who are not working but who are looking for a job. "
-   "Iowa's unemployment rate has changed a lot since 2000, especially during major economic events. "
+   "Unemployment is a good way to tell how the economy is doing. "
+   "It is the percentage of people in the labor force who are not working but are looking for a job. "
+   "Iowa's unemployment rate has changed a lot since 2000, particularly during big economic events. "
    "Looking at these changes can help us know how the economy has affected workers across different parts of Iowa."
 )
 
@@ -43,7 +43,7 @@ st.altair_chart(chart, use_container_width = True)
 
 st.header("The Impact of the 2008 Recession")
 
-st.write("Iowa's unemployment rate increased during the 2008 recession. "
+st.write("The 2008 recession caused an increase in Iowa's unemployment rate. "
         "The graph below shows how unemployment changed between 2007 and 2012.")
 
 recession_data = data[(data["area_type"] == "State") & (data["year"].between(2007,2012))].groupby("year", as_index = False)["unemployment_rate"].mean()
@@ -60,15 +60,15 @@ recession_chart = alt.Chart(recession_data).mark_bar().encode(
 st.altair_chart(recession_chart, use_container_width = True)
 
 st.write(
-   "The 2008 recession had a major impact on Iowa's job market. "
-   "Before the recession, unemployment was low, but it increased a lot in 2009 as the economy struggled. "
+   "The 2008 recession had a big impact on Iowa's job market. "
+   "The unemployment had been low before the recession, but it increased a lot in 2009 as the economy struggled. "
    "Iowa's average unemployment rate went up to around 6.5% in 2009 before slowly decreasing over the following years. "
    "This shows how economic events can affect workers even after the recession begins to end."
 )
 
 st.header("The Impact of COVID-19 in 2020")
 
-st.write("Unemployment increased a lot in Iowa during the COVID-19 pandemic. "
+st.write("The unemployment rate increased a lot in Iowa during the COVID-19 pandemic. "
         "The graph below shows how the unemployment rate changed each month in 2020.")
 
 covid_data = data[(data["area_type"] == "State") & (data["year"] == 2020)].sort_values("month")
@@ -85,11 +85,11 @@ covid_chart = alt.Chart(covid_data).mark_line(point = True).encode(
 st.altair_chart(covid_chart, use_container_width = True)
 
 st.write(
-   "The COVID-19 pandemic caused another major change in Iowa's unemployment rate in 2020. "
-   "The unemployment rate increased a lot in April, reaching almost 11%. "
-   "After April, the rate slowly decreased as businesses reopened and more people returned to work. "
+   "The COVID-19 pandemic brought another major change in Iowa's unemployment rate in 2020. "
+   "In April, the unemployment rate rose to almost 11%. "
+   "The rate slowly dropped after April as businesses reopened and more people went back to work. "
    "Compared to the 2008 recession, the increase in unemployment during COVID-19 was way quicker, but the recovery also happened way faster. "
-   "These two events show how different economic challenges can affect Iowa's workers in different ways."
+   "These two events show how different economic challenges can impact Iowa's workers in differently."
 )
 
 st.header("Data Sources")
