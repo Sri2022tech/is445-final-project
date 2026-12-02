@@ -94,7 +94,7 @@ st.write(
 
 st.header("Data Sources")
 
-st.write("All three visualizations were created by me using the the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
+st.write("All three visualizations were created by me using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
 
 st.write("Dataset link: https://catalog.data.gov/dataset/iowa-local-area-unemployment-statistics")
 
