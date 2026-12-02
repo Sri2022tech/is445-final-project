@@ -59,6 +59,13 @@ recession_chart = alt.Chart(recession_data).mark_bar().encode(
 
 st.altair_chart(recession_chart, use_container_width = True)
 
+st.write(
+   "The 2008 recession had a major impact on Iowa's job market. "
+   "Before the recession, unemployment was low, but it increased a lot in 2009 as the economy struggled. "
+   "Iowa's average unemployment rate reached around 6.5% in 2009 before slowly decreasing over the following years. "
+   "This shows how economic downturns can affect workers even after the recession begins to end."
+)
+
 st.header("The Impact of COVID-19 in 2020")
 
 st.write("Unemployment increased a lot in Iowa during the COVID-19 pandemic. "
