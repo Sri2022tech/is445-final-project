@@ -16,8 +16,8 @@ df["month"] = df["report_month"].dt.month
 data = df[df["is_seasonally_adjusted"] == False].copy()
 
 st.write(
-   "Unemployment is an important way to know how the economy is doing. "
-   "It measures the percentage of people in the labor force who are not working but are actively looking for a job. "
+   "Unemployment is a good way to know how the economy is doing. "
+   "It measures the percentage of people in the labor force who are not working but who are looking for a job. "
    "Iowa's unemployment rate has changed a lot since 2000, especially during major economic events. "
    "Looking at these changes can help us know how the economy has affected workers across different parts of Iowa."
 )
@@ -62,8 +62,8 @@ st.altair_chart(recession_chart, use_container_width = True)
 st.write(
    "The 2008 recession had a major impact on Iowa's job market. "
    "Before the recession, unemployment was low, but it increased a lot in 2009 as the economy struggled. "
-   "Iowa's average unemployment rate reached around 6.5% in 2009 before slowly decreasing over the following years. "
-   "This shows how economic downturns can affect workers even after the recession begins to end."
+   "Iowa's average unemployment rate went up to around 6.5% in 2009 before slowly decreasing over the following years. "
+   "This shows how economic events can affect workers even after the recession begins to end."
 )
 
 st.header("The Impact of COVID-19 in 2020")
@@ -94,7 +94,7 @@ st.write(
 
 st.header("Data Sources")
 
-st.write("All three visualizations were created by me using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
+st.write("I created all 3 visualization using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
 
 st.write("Dataset link: https://catalog.data.gov/dataset/iowa-local-area-unemployment-statistics")
 
