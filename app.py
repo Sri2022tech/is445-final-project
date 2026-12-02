@@ -19,7 +19,7 @@ st.write(
    "Unemployment is a good way to tell how the economy is doing. "
    "It is the percentage of people in the labor force who are not working but are looking for a job. "
    "The unemployment rate in Iowa has changed a lot since 2000, especially during big economic events. "
-   "Looking at these changes can be helpful and it can lets us know how the economy has affected workers across different parts of Iowa."
+   "Looking at these changes can be helpful because it lets us know how the economy has affected workers across different parts of Iowa."
 )
 
 st.header("Iowa Unemployment Over Time")
@@ -94,7 +94,7 @@ st.write(
 
 st.header("Data Sources")
 
-st.write("I created all three visualization using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
+st.write("I created all three visualizations using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
 
 st.write("Dataset link: https://catalog.data.gov/dataset/iowa-local-area-unemployment-statistics")
 
