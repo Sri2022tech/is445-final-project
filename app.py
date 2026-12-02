@@ -15,6 +15,13 @@ df["year"] = df["report_month"].dt.year
 df["month"] = df["report_month"].dt.month
 data = df[df["is_seasonally_adjusted"] == False].copy()
 
+st.write(
+   "Unemployment is an important way to know how the economy is doing. "
+   "It measures the percentage of people in the labor force who are not working but are actively looking for a job. "
+   "Iowa's unemployment rate has changed a lot since 2000, especially during major economic events. "
+   "Looking at these changes can help us know how the economy has affected workers across different parts of Iowa."
+)
+
 st.header("Iowa Unemployment Over Time")
 
 st.write("Explore how unemployment rates have changed across different areas of Iowa.")
