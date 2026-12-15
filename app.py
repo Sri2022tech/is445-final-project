@@ -16,10 +16,12 @@ df["month"] = df["report_month"].dt.month
 data = df[df["is_seasonally_adjusted"] == False].copy()
 
 st.write(
-   "Unemployment is a good way to tell how the economy is doing. "
-   "It is the percentage of people in the labor force who are not working but are looking for a job. "
-   "The unemployment rate in Iowa has changed a lot since 2000, especially during big economic events. "
-   "Looking at these changes can be helpful because it lets us know how the economy has affected workers across different parts of Iowa."
+   "Unemployment is a very important way to understand how the economy is doing. "
+   "It is a way to measure the percentage of people in the labor force who aren't working right now but are still looking for a job. "
+   "Iowa's unemployment rate changed over time. The rate really changed during major economic events like the 2008 recession and the COVID-19 pandemic. "
+   "However, unemployment is only one part of truly understanding the economy. "
+   "This project explores how unemployment in Iowa has changed since 2000 and how these changes are related to the state's overall economic performance. "
+   "We can better understand how major events have affected Iowa's economy and workers by comparing unemployment rates with other economic data. "
 )
 
 st.header("Iowa Unemployment Over Time")
