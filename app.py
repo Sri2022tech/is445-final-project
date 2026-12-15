@@ -178,9 +178,16 @@ st.write(
 
 st.header("Data Sources")
 
-st.write("I created all three visualizations using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
+st.write(
+   "I created all five visualizations using data from the State of Iowa and the Federal Reserve Economic Data. "
+   "The unemployment data shows changes in Iowa's job market. The GDP and US unemployment data give more economic context."
+        )
 
-st.write("Dataset link: https://catalog.data.gov/dataset/iowa-local-area-unemployment-statistics")
+st.write("Iowa Unemployment Dataset: https://catalog.data.gov/dataset/iowa-local-area-unemployment-statistics")
+
+st.write("Iowa Real GDP Dataset: https://fred.stlouisfed.org/series/IARGSP")
+
+st.write("US Unemployment Dataset: https://fred.stlouisfed.org/series/UNRATENSA")
 
 st.write("Visualization Code: https://github.com/Sri2022tech/is445-final-project/blob/main/app.py")
 
