@@ -67,6 +67,14 @@ gdp_chart = alt.Chart(gdp).mark_line(point = True).encode(
 
 st.altair_chart(gdp_chart, use_container_width = True)
 
+st.write(
+   "When looking at the graph we can see that Iowa's GDP has generally increased since 2000 which shows that the state's economy has grown over time. "
+   "However we can still see that there were some periods when economic growth slowed or GDP decreased. "
+   "We can see small decreases around 2009 during the recession and in 2020 during the COVID-19 pandemic. "
+   "One thing to notice is that these changes happened around the same time unemployment increased in Iowa. "
+   "This shows how changes in economic output and unemployment can be connected during major economic events. "
+)
+
 st.header("The Impact of the 2008 Recession")
 
 st.write("The 2008 recession caused an increase in Iowa's unemployment rate. "
