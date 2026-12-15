@@ -166,6 +166,16 @@ st.write(
    "This shows that even though Iowa was affected by these major economic events, its job market went through smaller increases in unemployment than the US overall."
 )
 
+st.header("Conclusion")
+
+st.write(
+   "In conclusion, Iowa's unemployment rate changed a lot since 2000. The rate changed a lot especially during major economic events. "
+   "The 2008 recession and COVID-19 pandemic both caused unemployment to increase. We noticed however that the changes happened at different speeds. "
+   "When looking at Iowa's GDP, we can see that the state's economy has grown over time. We notice though that there were periods of economic decline as well. "
+   "When comparing Iowa with the US, we can also see that Iowa generally had lower unemployment rates. "
+   "These findings show that the economic conditions and unemployment are connected. This also shows that major events can affect Iowa's economy and workers in different ways."
+)
+
 st.header("Data Sources")
 
 st.write("I created all three visualizations using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
