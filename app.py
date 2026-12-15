@@ -126,6 +126,39 @@ st.write(
    "These two events show how different economic challenges can impact Iowa's workers differently."
 )
 
+st.header("Iowa vs. US Unemployment")
+
+st.write(
+   "To get a better understanding of Iowa's unemployment trends, we can compare the trends with the US's trends. "
+   "This comparison helps us see if Iowa experienced similar changes in unemployment during major economic events. "
+)
+
+us = pd.read_csv("UNRATENSA.csv")
+us["observation_date"] = pd.to_datetime(us["observation_date"])
+us["year"] = us["observation_date"].dt.year
+
+us_data = us.groupby("year", as_index = False)["UNRATENSA"].mean()
+us_data = us_data.rename(columns = {"UNRATENSA" : "unemployment_rate"})
+us_data["Location"] = "United States"
+
+iowa_data = data[data["area_type"] == "State"].groupby("year", as_index = False)["unemployment_rate"].mean()
+iowa_data["Location"] = "Iowa"
+
+comparison_data = pd.concat([iowa_data, us_data])
+comparison_data = comparison_data[comparison_data["year"].between(2000,2025)]
+
+comparison_chart = alt.Chart(comparison_data).mark_line(point = True).encode(
+   x = alt.X("year:O", title = "Year"),
+   y = alt.Y("unemployment_rate:Q", title = "Average Unemployment Rate (%)"),
+   color = alt.Color("Location:N", title = "Location"),
+   tooltip = ["year", "Location", "unemployment_rate"]
+).properties(
+  height = 350,
+  title = "Iowa vs US Unemployment Rate Over Time"
+)
+
+st.altair_chart(comparison_chart, use_container_width = True)
+
 st.header("Data Sources")
 
 st.write("I created all three visualizations using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
