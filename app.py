@@ -159,6 +159,13 @@ comparison_chart = alt.Chart(comparison_data).mark_line(point = True).encode(
 
 st.altair_chart(comparison_chart, use_container_width = True)
 
+st.write(
+   "When looking at the graph, we can see that Iowa's unemployment rate was generally lower than the US unemployment rate from 2000 to 2025. "
+   "Iowa and the US went through increases in unemployment during the 2008 recession and the COVID-19 pandemic. "
+   "We noticed however that the unemployment rate in the US increased by way more during these events compared to Iowa. "
+   "This shows that even though Iowa was affected by these major economic events, its job market went through smaller increases in unemployment than the US overall."
+)
+
 st.header("Data Sources")
 
 st.write("I created all three visualizations using the Iowa Local Area Unemployment Statistics dataset published by the State of Iowa.")
