@@ -43,6 +43,30 @@ chart = alt.Chart(chart_data).mark_line(point = True).encode(
 
 st.altair_chart(chart, use_container_width = True)
 
+st.header("Iowa's Economy Over Time")
+
+st.write(
+   "Gross Domestic Product or GDP measures the total value of goods and services that are produced in an economy. "
+   "When we look at Iowa's GDP, it can help us understand how the state's economy has changed over time. "
+   "To see how the economic performance and the job market are related, we can compare these changes with unemployment trends. "
+)
+
+gdp = pd.read_csv("IARGSP.csv")
+gdp["observation_date"] = pd.to_datetime(gdp["observation_date"])
+gdp["year"] = gdp["observation_date"].dt.year
+gdp = gdp[gdp["year"] >= 2000]
+
+gdp_chart = alt.Chart(gdp).mark_line(point = True).encode(
+    x = alt.X("year:O", title = "Year"),
+   y = alt.Y("IARGSP:Q", title = "Real GDP (Millions of Dollars)"),
+   tooltip = ["year", "IARGSP"]
+).properties(
+  height = 350,
+  title = "Iowa Real GDP Over Time"
+)
+
+st.altair_chart(gdp_chart, use_container_width = True)
+
 st.header("The Impact of the 2008 Recession")
 
 st.write("The 2008 recession caused an increase in Iowa's unemployment rate. "
